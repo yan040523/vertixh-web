@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menú</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap">
+<style>
+/* Copia: servidor-appscript/menu.html (la usan el servidor y la página de GitHub) */
+:root{--bg:#FBF7F1;--card:#fff;--ink:#1F2430;--q:#6B655E;--line:#EADFD0;--acc:#2457A6;--acc2:#C8412F;--ok:#2A7D52;--suave:#F3ECE2;--sombra:0 1px 2px rgba(31,36,48,.06),0 6px 20px rgba(31,36,48,.06)}
+@media(prefers-color-scheme:dark){:root{--bg:#14171D;--card:#1D2129;--ink:#EEE8DF;--q:#ABA399;--line:#2C313B;--acc:#9BBBEA;--acc2:#F2A397;--ok:#7FD3A2;--suave:#232832;--sombra:none}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 15px/1.45 "Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+.w{max-width:760px;margin:0 auto;padding:0 16px}
+button{font:inherit;color:inherit;cursor:pointer}
+/* Portada */
+.portada{position:relative;overflow:hidden;color:#fff;background:#1F2430;padding:34px 0 26px}
+.portada:before{content:"";position:absolute;inset:-40% -20% auto auto;width:360px;height:360px;border-radius:50%;background:radial-gradient(closest-side,rgba(200,65,47,.55),transparent);pointer-events:none}
+.portada:after{content:"";position:absolute;inset:auto auto -55% -15%;width:340px;height:340px;border-radius:50%;background:radial-gradient(closest-side,rgba(36,87,166,.6),transparent);pointer-events:none}
+.portada .w{position:relative;z-index:1}
+.etiqueta{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;text-transform:uppercase;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.14);margin-bottom:12px}
+h1{margin:0;font-size:clamp(30px,8vw,46px);line-height:1.05;letter-spacing:-.5px;font-weight:800;word-wrap:break-word}
+.resto h1{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:0}
+.lema{margin:10px 0 0;opacity:.85;font-size:15px;white-space:pre-line}
+.datos{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.chip-dato{font-size:13px;font-weight:600;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.12);color:#fff;text-decoration:none}
+a.chip-dato{background:#25D366;color:#0B3D20}
+/* Buscador y categorías fijas arriba */
+.barra{position:sticky;top:0;z-index:5;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.buscar{display:flex;align-items:center;gap:8px;margin:12px 0 10px;padding:0 14px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.buscar input{flex:1;border:0;outline:0;background:none;color:var(--ink);font:inherit;font-size:16px;padding:11px 0}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:0 0 12px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cats a{flex:none;font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);text-decoration:none;white-space:nowrap}
+.cats a.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* Destacados */
+.dest{margin:22px 0 4px}
+.titulo{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:26px 0 12px}
+.titulo h2{margin:0;font-size:22px;letter-spacing:-.3px}
+.resto .titulo h2{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:24px}
+.titulo span{color:var(--q);font-size:13px;font-weight:600}
+.carrusel{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.carrusel::-webkit-scrollbar{display:none}
+.dcard{flex:none;width:200px;scroll-snap-align:start;border-radius:18px;padding:16px;color:#fff;position:relative;overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column;min-height:150px}
+.dcard .sello{font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;opacity:.85}
+.dcard b{display:block;font-size:17px;line-height:1.2;margin:8px 0 6px}
+.resto .dcard b{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:19px}
+.dcard small{opacity:.85;font-size:12.5px;flex:1}
+.dcard .pie{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.dcard .precio{font-size:18px;font-weight:800}
+/* Secciones */
+section.sec{padding-bottom:6px}
+.lista{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--sombra)}
+.item{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .txt{flex:1;min-width:0}
+.item .fila{display:flex;align-items:baseline;gap:8px}
+.item .nom{font-weight:700;font-size:15.5px}
+.resto .item .nom{font-family:Fraunces,Georgia,serif;font-weight:600;font-size:17px}
+.item .puntos{flex:1;border-bottom:2px dotted var(--line);transform:translateY(-4px);min-width:12px}
+.item .pre{font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+.item .pre small{color:var(--q);font-weight:600;font-size:12px}
+.item .desc{color:var(--q);font-size:13.5px;margin-top:3px}
+.resto .item .desc{font-style:italic}
+.marca-ag{display:inline-block;margin-top:5px;font-size:11px;font-weight:800;letter-spacing:.5px;color:var(--acc2);text-transform:uppercase}
+.item.agotado .nom,.item.agotado .pre{opacity:.45;text-decoration:line-through;text-decoration-thickness:1px}
+/* Tienda: cuadrícula */
+.grilla{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:560px){.grilla{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.prod{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:8px;box-shadow:var(--sombra);min-width:0}
+.prod .ini{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff}
+.prod .nom{font-weight:700;font-size:14.5px;line-height:1.25;overflow-wrap:anywhere;flex:1}
+.prod .desc{color:var(--q);font-size:12.5px}
+.prod .abajo{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.prod .pre{font-weight:800;font-size:16px;font-variant-numeric:tabular-nums}
+.prod .pre small{color:var(--q);font-weight:600;font-size:11.5px}
+.prod.agotado{opacity:.55}
+/* Botón de añadir al pedido */
+.mas{flex:none;width:34px;height:34px;border-radius:11px;border:0;background:var(--acc);color:#fff;font-size:20px;font-weight:700;line-height:1;display:grid;place-items:center}
+.mas.con{background:var(--ok)}
+.dcard .mas{background:rgba(255,255,255,.22)}
+.vacio{text-align:center;color:var(--q);padding:40px 0}
+.oculto{display:none!important}
+/* Pedido */
+.pedido-btn{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;display:flex;align-items:center;gap:12px;border:0;border-radius:99px;padding:13px 20px;background:#1F2430;color:#fff;font-weight:800;box-shadow:0 10px 30px rgba(0,0,0,.25);white-space:nowrap}
+@media(prefers-color-scheme:dark){.pedido-btn{background:#EEE8DF;color:#14171D}}
+.pedido-btn .n{background:var(--acc2);color:#fff;border-radius:99px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+.velo{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;align-items:flex-end;justify-content:center}
+.hoja{background:var(--bg);width:100%;max-width:560px;max-height:85vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom))}
+.hoja h3{margin:0 0 12px;font-size:20px}
+.linea{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.linea .nom{flex:1;font-weight:600}
+.cant{display:flex;align-items:center;gap:6px}
+.cant button{width:30px;height:30px;border-radius:9px;border:1px solid var(--line);background:var(--card);font-weight:800}
+.hoja input{width:100%;margin-top:12px;padding:12px 14px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-size:18px;font-weight:800;margin:14px 0 4px}
+.enviar{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:14px;background:#25D366;color:#0B3D20;font-weight:800;font-size:16px;text-align:center;text-decoration:none}
+.nota{color:var(--q);font-size:12.5px;margin-top:8px;text-align:center}
+footer{text-align:center;color:var(--q);font-size:11px;letter-spacing:2px;font-weight:800;padding:34px 0 110px}
+footer span{display:block;letter-spacing:0;font-weight:500;font-size:12px;margin-top:6px}
+.cargando{min-height:100vh;display:grid;place-items:center;color:var(--q);text-align:center;padding:24px}
+</style>
+</head>
+<body>
+<div id="app"><div class="cargando">Cargando…</div></div>
+<script>
+var DATOS = /*DATOS*/null;
+var SERVIDOR = "https://script.google.com/macros/s/AKfycbwkP4UwNPUMnlEnptguNPKkYAZrAxuSX5yCW5nF8dPBPhfFdHHBhhf2yeu4jy-MzKtj/exec";
+(function () {
+  var COLORES = ['#2457A6', '#C8412F', '#2A7D52', '#8A4FB5', '#C77A12', '#1F7A8C', '#B5446E', '#4E5D78'];
+  var app = document.getElementById('app');
+  var pedido = {}; // clave → cantidad
+  var todos = [];  // productos con su categoría
+  var D;
+
+  function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function plata(c) {
+    var n = Math.round(Number(c) || 0), ent = Math.floor(n / 100).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    return ent + (n % 100 ? ',' + ('0' + (n % 100)).slice(-2) : '');
+  }
+  function precio(p) { return plata(p.p) + ' <small>' + esc(D.mo || 'CUP') + (p.u && p.u !== 'u' ? ' / ' + esc(p.u) : '') + '</small>'; }
+  function slug(t, i) { return 'c' + i; }
+
+  function aviso(t) { app.innerHTML = '<div class="cargando"><div><h2>' + esc(t) + '</h2></div></div>'; }
+
+  function pintar() {
+    var resto = D.t === 'restaurante';
+    document.body.className = resto ? 'resto' : 'tienda';
+    document.title = D.n + (resto ? ' · Menú' : ' · Catálogo');
+    var puedePedir = !!D.w;
+    todos = [];
+    D.c.forEach(function (c, ci) { c.p.forEach(function (p, pi) { p.k = ci + '-' + pi; p.cat = c.n; p.ci = ci; todos.push(p); }); });
+    var total = todos.length;
+    var h = [];
+    h.push('<header class="portada"><div class="w"><span class="etiqueta">' + (resto ? 'Nuestro menú' : 'Catálogo') + '</span>' +
+      '<h1>' + esc(D.n) + '</h1>' + (D.m ? '<p class="lema">' + esc(D.m) + '</p>' : '') +
+      '<div class="datos"><span class="chip-dato">' + total + (resto ? ' opciones' : ' productos') + '</span>' +
+      '<span class="chip-dato">Precios en ' + esc(D.mo || 'CUP') + '</span>' +
+      (puedePedir ? '<a class="chip-dato" target="_blank" rel="noopener" href="https://wa.me/' + esc(D.w) + '">WhatsApp</a>' : '') +
+      '</div></div></header>');
+    h.push('<div class="barra"><div class="w"><label class="buscar"><span aria-hidden="true">🔍</span>' +
+      '<input id="b" type="search" placeholder="' + (resto ? 'Busca un plato o bebida…' : 'Busca un producto…') + '" autocomplete="off"></label>' +
+      '<nav class="cats" id="cats">' + D.c.map(function (c, i) { return '<a href="#' + slug(c.n, i) + '" data-i="' + i + '">' + esc(c.n) + '</a>'; }).join('') + '</nav></div></div>');
+    h.push('<main class="w">');
+    var dest = todos.filter(function (p) { return p.s && !p.a; });
+    if (dest.length) {
+      h.push('<div class="dest" id="dest"><div class="titulo"><h2>' + (resto ? 'Recomendados de la casa' : 'Ofertas y destacados') + '</h2></div><div class="carrusel">');
+      dest.forEach(function (p, i) {
+        var col = COLORES[p.ci % COLORES.length], col2 = COLORES[(p.ci + 3) % COLORES.length];
+        h.push('<div class="dcard" style="background:linear-gradient(140deg,' + col + ',' + col2 + ')"><span class="sello">' + esc(p.cat) + '</span>' +
+          '<b>' + esc(p.n) + '</b><small>' + esc(p.d || '') + '</small><div class="pie"><span class="precio">' + plata(p.p) + ' <small>' + esc(D.mo || 'CUP') + '</small></span>' +
+          (puedePedir ? '<button class="mas" data-k="' + p.k + '" aria-label="Añadir">+</button>' : '') + '</div></div>');
+      });
+      h.push('</div></div>');
+    }
+    D.c.forEach(function (c, ci) {
+      h.push('<section class="sec" id="' + slug(c.n, ci) + '" data-i="' + ci + '"><div class="titulo"><h2>' + esc(c.n) + '</h2><span>' + c.p.length + '</span></div>');
+      if (resto) {
+        h.push('<div class="lista">');
+        c.p.forEach(function (p) {
+          h.push('<div class="item' + (p.a ? ' agotado' : '') + '" data-q="' + esc((p.n + ' ' + (p.d || '') + ' ' + c.n).toLowerCase()) + '"><div class="txt">' +
+            '<div class="fila"><span class="nom">' + esc(p.n) + '</span><span class="puntos"></span><span class="pre">' + precio(p) + '</span></div>' +
+            (p.d ? '<div class="desc">' + esc(p.d) + '</div>' : '') + (p.a ? '<span class="marca-ag">Agotado por hoy</span>' : '') + '</div>' +
+            (puedePedir && !p.a ? '<button class="mas" data-k="' + p.k + '" aria-label="Añadir ' + esc(p.n) + '">+</button>' : '') + '</div>');
+        });
+        h.push('</div>');
+      } else {
+        h.push('<div class="grilla">');
+        c.p.forEach(function (p) {
+          var col = COLORES[ci % COLORES.length];
+          h.push('<div class="prod' + (p.a ? ' agotado' : '') + '" data-q="' + esc((p.n + ' ' + (p.d || '') + ' ' + c.n).toLowerCase()) + '">' +
+            '<div class="ini" style="background:' + col + '">' + esc((p.n.trim()[0] || '·').toUpperCase()) + '</div>' +
+            '<div class="nom">' + esc(p.n) + '</div>' + (p.d ? '<div class="desc">' + esc(p.d) + '</div>' : '') +
+            (p.a ? '<span class="marca-ag">Agotado</span>' : '') +
+            '<div class="abajo"><span class="pre">' + precio(p) + '</span>' +
+            (puedePedir && !p.a ? '<button class="mas" data-k="' + p.k + '" aria-label="Añadir ' + esc(p.n) + '">+</button>' : '') + '</div></div>');
+        });
+        h.push('</div>');
+      }
+      h.push('</section>');
+    });
+    h.push('<div class="vacio oculto" id="vacio">No encontramos nada con ese nombre.</div>');
+    h.push('</main><footer>HECHO CON VERTIXH PRO' + (D.f ? '<span>Actualizado ' + esc(D.f) + '</span>' : '') + '</footer>');
+    h.push('<button class="pedido-btn oculto" id="pb"><span class="n" id="pn">0</span><span>Ver mi pedido</span><span id="pt"></span></button>');
+    app.innerHTML = h.join('');
+
+    document.getElementById('b').addEventListener('input', function () { filtrar(this.value); });
+    app.addEventListener('click', function (e) {
+      var b = e.target.closest('.mas');
+      if (b) { sumar(b.getAttribute('data-k'), 1); b.classList.add('con'); setTimeout(function () { b.classList.remove('con'); }, 500); }
+    });
+    document.getElementById('pb').addEventListener('click', abrirPedido);
+    vigilarCategorias();
+  }
+
+  function filtrar(t) {
+    t = t.toLowerCase().trim();
+    var alguno = false;
+    document.querySelectorAll('[data-q]').forEach(function (el) {
+      var ver = !t || el.getAttribute('data-q').indexOf(t) >= 0;
+      el.classList.toggle('oculto', !ver);
+    });
+    document.querySelectorAll('section.sec').forEach(function (s) {
+      var ver = !!s.querySelector('[data-q]:not(.oculto)');
+      s.classList.toggle('oculto', !ver);
+      if (ver) alguno = true;
+    });
+    var d = document.getElementById('dest');
+    if (d) d.classList.toggle('oculto', !!t);
+    document.getElementById('vacio').classList.toggle('oculto', alguno);
+  }
+
+  function vigilarCategorias() {
+    if (!('IntersectionObserver' in window)) return;
+    var chips = document.querySelectorAll('#cats a');
+    var obs = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var i = e.target.getAttribute('data-i');
+        chips.forEach(function (c) { c.classList.toggle('on', c.getAttribute('data-i') === i); });
+        var on = document.querySelector('#cats a.on');
+        if (on && on.scrollIntoView) { var n = document.getElementById('cats'); n.scrollTo({ left: on.offsetLeft - 16, behavior: 'smooth' }); }
+      });
+    }, { rootMargin: '-80px 0px -70% 0px' });
+    document.querySelectorAll('section.sec').forEach(function (s) { obs.observe(s); });
+  }
+
+  function buscarP(k) { for (var i = 0; i < todos.length; i++) if (todos[i].k === k) return todos[i]; return null; }
+  function sumar(k, n) {
+    pedido[k] = (pedido[k] || 0) + n;
+    if (pedido[k] <= 0) delete pedido[k];
+    var cant = 0, tot = 0;
+    Object.keys(pedido).forEach(function (x) { var p = buscarP(x); cant += pedido[x]; tot += p.p * pedido[x]; });
+    var pb = document.getElementById('pb');
+    pb.classList.toggle('oculto', cant === 0);
+    document.getElementById('pn').textContent = cant;
+    document.getElementById('pt').textContent = plata(tot) + ' ' + (D.mo || 'CUP');
+    return tot;
+  }
+
+  function abrirPedido() {
+    var resto = D.t === 'restaurante';
+    var velo = document.createElement('div');
+    velo.className = 'velo';
+    function dibujar() {
+      var tot = 0, lineas = Object.keys(pedido).map(function (k) {
+        var p = buscarP(k); tot += p.p * pedido[k];
+        return '<div class="linea"><span class="nom">' + esc(p.n) + '</span><span class="cant"><button data-k="' + k + '" data-n="-1">−</button><b>' + pedido[k] +
+          '</b><button data-k="' + k + '" data-n="1">+</button></span></div>';
+      }).join('');
+      if (!lineas) { velo.remove(); return; }
+      var extra = velo.querySelector('#extra'), valor = extra ? extra.value : '';
+      velo.innerHTML = '<div class="hoja"><h3>Tu pedido</h3>' + lineas +
+        '<div class="total"><span>Total</span><span>' + plata(tot) + ' ' + esc(D.mo || 'CUP') + '</span></div>' +
+        '<input id="extra" placeholder="' + (resto ? 'Mesa, o tu nombre y dirección' : 'Tu nombre y dirección (si es a domicilio)') + '">' +
+        '<a class="enviar" id="env" target="_blank" rel="noopener" href="#">Enviar por WhatsApp</a>' +
+        '<div class="nota">Se abre WhatsApp con tu pedido listo para enviar. Los precios pueden variar.</div></div>';
+      velo.querySelector('#extra').value = valor;
+      velo.querySelector('#env').addEventListener('click', function () {
+        var t = 'Hola, quiero pedir:\n' + Object.keys(pedido).map(function (k) { var p = buscarP(k); return '• ' + pedido[k] + ' × ' + p.n; }).join('\n') +
+          '\nTotal: ' + plata(tot) + ' ' + (D.mo || 'CUP');
+        var x = velo.querySelector('#extra').value.trim();
+        if (x) t += '\n' + x;
+        this.href = 'https://wa.me/' + D.w + '?text=' + encodeURIComponent(t);
+      });
+    }
+    velo.addEventListener('click', function (e) {
+      if (e.target === velo) { velo.remove(); return; }
+      var b = e.target.closest('button[data-k]');
+      if (b) { sumar(b.getAttribute('data-k'), Number(b.getAttribute('data-n'))); dibujar(); }
+    });
+    document.body.appendChild(velo);
+    dibujar();
+  }
+
+  function arrancar(d) {
+    if (!d || !d.ok) { aviso('Este menú no está disponible'); return; }
+    D = d;
+    if (!D.c.length) { aviso('Este menú todavía está vacío'); return; }
+    pintar();
+  }
+
+  if (DATOS) { arrancar(DATOS); return; }
+  // Página de GitHub: los datos se piden al servidor (sin cuenta de Google de por medio)
+  var q = new URLSearchParams(location.search);
+  if (!q.get('n') || !q.get('k')) { aviso('Este menú no está disponible'); return; }
+  fetch(SERVIDOR + '?catalogo=' + encodeURIComponent(q.get('n')) + '&k=' + encodeURIComponent(q.get('k')) + '&json=1')
+    .then(function (r) { return r.json(); })
+    .then(arrancar)
+    .catch(function () { aviso('No se pudo cargar el menú. Revisa tu conexión e inténtalo de nuevo.'); });
+})();
+</script>
+</body>
+</html>
